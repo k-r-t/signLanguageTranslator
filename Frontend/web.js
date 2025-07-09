@@ -64,7 +64,7 @@ let arrPositionModel = [
     },
     {
         id: "contact",
-        position: { x: 0.8, y: -1, z: 0 },
+        position: { x: 0.10, y: -1, z: 0 },
         rotation: { x: 0.3, y: -0.5, z: 0 },
     },
 ];
