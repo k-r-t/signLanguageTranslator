@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sign Language Translator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .landing-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      transition: all 0.3s ease-in-out;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #bfcff4;
+      margin-bottom: 2rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .option-btn {
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .translator-layout {
+      display: none;
+      height: 100vh;
+      width: 100%;
+      flex-direction: row;
+      position: relative;
+    }
+
+    .video-half,
+    .output-half {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .video-half {
+      flex-direction: column;
+    }
+
+    .output-half {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #output-text {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #bfcff4;
+      white-space: pre-wrap;
+      margin-top: 1rem;
+      min-height: 2.5rem;
+    }
+
+    video {
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 80%;
+      max-width: 600px;
+    }
+
+    /* Back button as arrow symbol */
+    #backBtn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 2.5rem;
+      color: #bfcff4;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      user-select: none;
+      line-height: 1;
+      padding: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      z-index: 10;
+    }
+
+    /* Switch mode button on top right of video */
+    #switchModeBtn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background-color: #2563eb;
+      border: none;
+      color: white;
+      padding: 0.5em 1em;
+      font-size: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      user-select: none;
+      z-index: 10;
+    }
+
+    #switchModeBtn:hover {
+      background-color: #1d4ed8;
+    }
+
+    .hand-container {
+      position: relative;
+      width: 200px;
+      /* adjust as needed */
+      height: auto;
+      margin: 1em;
+      display: inline-block;
+    }
+
+    .hand-image {
+      width: 100%;
+      display: block;
+    }
+
+    .hand-btn {
+      position: absolute;
+      top: 60%;
+      /* tweak to center inside the palm */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: transparent;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.5em 1em;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .lefthand {
+      width: 200px;
+      /* adjust as needed */
+      height: auto;
+      display: block;
+    }
+
+    .righthand {
+      width: 200px;
+      /* adjust as needed */
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <header>
+        <div class="content-fit">
+            <div class="logo">Mimica</div>
+            <nav>
+                <ul>
+                     <li><button class="nav-btn" onclick="location.href='learn.html'">Learn</button></li>
+                    <li><button class="nav-btn" onclick="location.href='login.html'">Login</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+  <div class="landing-container" id="landing">
+    <h1>Sign Language Translator</h1>
+    <div class="button-group">
+      <div class="hand-container">
+        <img src="/Frontend/assets/leftHand.png" alt="Hand" class="lefthand" />
+        <button class="hand-btn" onclick="startMode('spell')">Spell<br />Word</button>
+      </div>
+
+      <div class="hand-container">
+        <img src="/Frontend/assets/rightHand.png" alt="Hand" class="righthand" />
+        <button class="hand-btn" onclick="startMode('sign')">Sign<br />Word</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="translator-layout" id="translator">
+    <button id="backBtn" onclick="goBack()" aria-label="Go Back" title="Go Back">←</button>
+    <div class="video-half">
+      <button id="switchModeBtn" onclick="switchMode()">Switch to Sign</button>
+      <video id="video" autoplay playsinline muted></video>
+    </div>
+    <div class="output-half">
+      <h2>Detected Word</h2>
+      <div id="output-text">...</div>
+    </div>
+  </div>
+
+  <script>
+  let stream = null;
+  let captureInterval = null;
+  let currentMode = null;
+  const predictionHistory = [];   // To keep track of recent predictions
+  const maxHistoryLength = 10;    // Number of recent predictions to consider
+
+  async function startMode(mode) {
+    currentMode = mode;
+    updateSwitchBtn();
+
+    document.getElementById("landing").style.display = "none";
+    document.getElementById("translator").style.display = "flex";
+
+    const video = document.getElementById("video");
+    if (stream) {
+      video.srcObject = stream;
+    } else {
+      try {
+        const mediaStream = await navigator.mediaDevices.getUserMedia({ video: true });
+        stream = mediaStream;
+        video.srcObject = stream;
+      } catch (err) {
+        alert("Could not access webcam.");
+        console.error(err);
+        return;
+      }
+    }
+
+    document.getElementById("output-text").textContent = "...";
+    predictionHistory.length = 0;  // clear history on start
+
+    if (captureInterval) clearInterval(captureInterval);
+    captureInterval = setInterval(captureFrameAndSend, 1000);
+  }
+
+  function goBack() {
+    if (stream) {
+      stream.getTracks().forEach((track) => track.stop());
+      stream = null;
+    }
+    if (captureInterval) {
+      clearInterval(captureInterval);
+      captureInterval = null;
+    }
+
+    document.getElementById("translator").style.display = "none";
+    document.getElementById("landing").style.display = "flex";
+    document.getElementById("output-text").textContent = "...";
+    currentMode = null;
+    predictionHistory.length = 0;  // clear history on exit
+  }
+
+  function switchMode() {
+    if (currentMode === "spell") {
+      startMode("sign");
+    } else {
+      startMode("spell");
+    }
+  }
+
+  function updateSwitchBtn() {
+    const switchBtn = document.getElementById("switchModeBtn");
+    if (currentMode === "spell") {
+      switchBtn.textContent = "Switch to Sign";
+      switchBtn.style.display = "inline-block";
+    } else if (currentMode === "sign") {
+      switchBtn.textContent = "Switch to Spell";
+      switchBtn.style.display = "inline-block";
+    } else {
+      switchBtn.style.display = "none";
+    }
+  }
+
+  function getMostFrequentPrediction() {
+    const counts = {};
+    let maxCount = 0;
+    let mostFrequent = null;
+
+    for (const pred of predictionHistory) {
+      counts[pred] = (counts[pred] || 0) + 1;
+      if (counts[pred] > maxCount) {
+        maxCount = counts[pred];
+        mostFrequent = pred;
+      }
+    }
+    return mostFrequent;
+  }
+
+  async function captureFrameAndSend() {
+    const video = document.getElementById("video");
+
+    if (!video.videoWidth || !video.videoHeight) {
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    canvas.toBlob(async (blob) => {
+      if (!blob) {
+        console.error("Could not get image blob");
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("input", blob, "frame.png");
+      formData.append("mode", currentMode);
+
+      try {
+        const response = await fetch("http://127.0.0.1:8000/api/predict/", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(`API error: ${response.status}`);
+        }
+
+        const result = await response.json();
+        const pred = result.prediction || "...";
+
+        // Update history
+        predictionHistory.push(pred);
+        if (predictionHistory.length > maxHistoryLength) {
+          predictionHistory.shift();  // remove oldest
+        }
+
+        // Show most frequent prediction in the recent history
+        document.getElementById("output-text").textContent = getMostFrequentPrediction();
+      } catch (error) {
+        console.error("Error sending frame to API:", error);
+        document.getElementById("output-text").textContent = "Error detecting word";
+      }
+    }, "image/png");
+  }
+</script>
+
+</body>
+</html>
