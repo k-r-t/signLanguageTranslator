@@ -60,6 +60,15 @@ body {
     position: relative;
     padding-block: 10em;
 }
+
+.content-fit .logo {
+    font-family: "berday";
+    font-size: 3em;
+    color: #b042eb;
+    text-decoration: none;
+    font-weight: bold;
+    
+}
 header {
     padding-block: 1.5em;
     position: fixed;
