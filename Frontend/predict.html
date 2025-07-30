@@ -67,7 +67,7 @@
     }
 
     h1 {
-      font-size: 4rem;
+      font-size: 3rem;
       color: #bfcff4;
       margin-bottom: 3rem;
       font-weight: 700;
@@ -262,7 +262,7 @@
   </header>
 
    <div class="landing-container" id="landing">
-    <h1>What would you like to do?</h1>
+    <h1>Choose an option</h1>
     <div class="button-group">
       <div class="hand-container">
         <img src="/Frontend/assets/leftHand.png" alt="Hand" class="lefthand" />
@@ -270,9 +270,15 @@
       </div>
 
       <div class="hand-container">
-        <img src="/Frontend/assets/rightHand.png" alt="Hand" class="righthand" />
+        <img src="/Frontend/assets/rightHand.png" alt="Hand" class="lefthand" />
+        <button class="hand-btn" >NSL</button>
+      </div>
+
+      <div class="hand-container">
+        <img src="/Frontend/assets/leftHand.png" alt="Hand" class="righthand" />
         <button class="hand-btn" onclick="startMode('sign')">Sign<br />Word</button>
       </div>
+
     </div>
   </div>
 
@@ -401,30 +407,33 @@
       formData.append("mode", currentMode);
 
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/predict/", {
-          method: "POST",
-          body: formData,
-        });
+  const response = await fetch("http://127.0.0.1:8000/api/predict/", {
+    method: "POST",
+    headers: {
+      Authorization: `Token ${localStorage.getItem("token")}`,
+    },
+    body: formData,
+  });
 
-        if (!response.ok) {
-          throw new Error(`API error: ${response.status}`);
-        }
+  if (!response.ok) {
+    throw new Error(`API error: ${response.status}`);
+  }
 
-        const result = await response.json();
-        const pred = result.prediction || "...";
+  const result = await response.json();
+  const pred = result.prediction || "...";
 
-        // Update history
-        predictionHistory.push(pred);
-        if (predictionHistory.length > maxHistoryLength) {
-          predictionHistory.shift();  // remove oldest
-        }
+  predictionHistory.push(pred);
+  if (predictionHistory.length > maxHistoryLength) {
+    predictionHistory.shift();
+  }
 
-        // Show most frequent prediction in the recent history
-        document.getElementById("output-text").textContent = getMostFrequentPrediction();
-      } catch (error) {
-        console.error("Error sending frame to API:", error);
-        document.getElementById("output-text").textContent = "Error detecting word";
-      }
+  document.getElementById("output-text").textContent = getMostFrequentPrediction();
+
+} catch (error) {
+  console.error("Error sending frame to API:", error);
+  document.getElementById("output-text").textContent = "Error detecting word";
+}
+
     }, "image/png");
   }
 </script>
