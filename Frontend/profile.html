@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .profile-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 100px 30px;
+            background: transparent;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative; /* Added for logout button positioning */
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f0f0f0;
+            margin-right: 30px;
+        }
+        
+        .profile-info h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            color: #b042eb;
+        }
+        
+        .profile-info p {
+            color: #bfcff4;
+            margin-bottom: 15px;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            color: #bfcff4;
+            background-color: #b042eb;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            display: block;
+            margin: 30px auto 0;
+            width: fit-content;
+        }
+        
+        .logout-btn:hover {
+            background: #bfcff4;
+            color: #b042eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .detail-card {
+            background: transparent;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .detail-card h3 {
+            margin-bottom: 10px;
+            color: #b042eb;
+        }
+
+        .detail-card p {
+            margin-bottom: 5px;
+            color: #bfcff4;
+        }
+
+        @media (max-width: 600px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .profile-image {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .logout-btn {
+                width: 100%;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="content-fit">
+            <a class="logo" href="landing.html">Mimica</a>
+            <nav>
+                <ul>
+                    <li><button class="nav-btn" onclick="location.href='index.html'">Home</button></li>
+                    <li><button class="nav-btn" onclick="location.href='index.html#intro'">About</button></li>
+                    <li><button class="nav-btn" onclick="location.href='learn.html'">Learn</button></li>
+                    <li><button class="nav-btn" onclick="location.href='index.html#contact'">Team</button></li>
+                    <li><button class="nav-btn" onclick="location.href='profile.html'">Profile</button></li>
+                    <li><button class="nav-btn" onclick="location.href='predict.html'">Predict</button></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Profile Image" class="profile-image">
+            <div class="profile-info">
+                <h1>Sarah Johnson</h1>
+                <p>sarah.johnson@example.com</p>
+                <p>Member since: January 2022</p>
+            </div>
+        </div>
+        
+        <div class="profile-details">
+            <div class="detail-card">
+                <h3>Personal Information</h3>
+                <p><strong>Phone:</strong> (555) 123-4567</p>
+                <p><strong>Location:</strong> San Francisco, CA</p>
+                <p><strong>Birthday:</strong> June 15, 1990</p>
+            </div>
+            
+            <div class="detail-card">
+                <h3>Account Settings</h3>
+                <p><strong>Last login:</strong> Today, 10:45 AM</p>
+                <p><strong>Two-factor auth:</strong> Enabled</p>
+                <p><strong>Notifications:</strong> Email & SMS</p>
+            </div>
+        </div>
+
+        <button class="logout-btn">Logout</button>
+    </div>
+
+    <script>
+        document.querySelector('.logout-btn').addEventListener('click', function() {
+            // Clear client-side storage
+            localStorage.clear();
+            sessionStorage.clear();
+            
+            // Clear cookies
+            document.cookie.split(";").forEach(function(c) {
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");
+            });
+            
+            // Redirect to login page
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

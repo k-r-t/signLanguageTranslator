@@ -1,4 +1,3 @@
-
 import cv2
 import threading
 import time
@@ -48,7 +47,7 @@ class NPLSignTranslatorWebcam:
         print("\n--- NPL Sign Translator App Ready ---")
         print("Press 'R' to start recording your speech.")
         print("Say a simple Nepali word (e.g., 'namaste').")
-        print("The screen will show the recognized text and corresponding NPL signs.")
+        print("The screen will show the recognized text and corresponding NPL signs for each nepali alphabet.")
         print("Press 'Q' to quit.")
         print("-------------------------------------\n")
 
@@ -123,15 +122,11 @@ class NPLSignTranslatorWebcam:
             self.is_recording = False
             return
 
-        # Audio recorded, now perform STT and sign logic in *another* thread
-        # to ensure this callback returns quickly and doesn't block audio module.
+        #ensure this callback returns quickly and doesn't block audio module.
         threading.Thread(target=self._run_stt_and_sign_logic, args=(filename,)).start()
 
     def _run_stt_and_sign_logic(self, audio_filename):
-        """
-        Worker function for STT and sign logic. Runs in a separate thread.
-        This thread processes the audio and triggers the sign display.
-        """
+        #This thread processes the audio and triggers the sign display.
         try:
             recognized_text = speech_to_text(audio_filename)
             if recognized_text:

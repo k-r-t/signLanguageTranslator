@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      cursor: url('/Frontend/assets/rocket.png'), auto;
+      background-color: #121212;
+    }
+
+    .login-container {
+      background-color: transparent;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #bfcff4;
+    }
+
+    .form-group {
+      margin-bottom: 2rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #bfcff4;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      background-color: #1c1c1c;
+      color: #bfcff4;
+    }
+
+    .form-group input::placeholder {
+      color: #bfcff4;
+      opacity: 0.6;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background-color: #bfcff4;
+      border: none;
+      color: #0a0a0a;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #a8bdec;
+    }
+
+    .footer-text {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #bfcff4;
+    }
+
+    .footer-text a {
+      color: #bfcff4;
+      text-decoration: none;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    #login-error {
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="content-fit">
+      <a class="logo" href="landing.html" style="color: #bfcff4; font-weight: bold; font-size: 1.5rem; text-decoration:none;">Mimica</a>
+    </div>
+  </header>
+
+  <div class="login-container">
+    <h2>Login</h2>
+    <form onsubmit="login(event)">
+      <div id="login-error"></div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required />
+      </div>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <div class="footer-text">
+      Don't have an account? <a href="signup.html">Register</a>
+    </div>
+  </div>
+
+  <script>
+    const backendURL = "http://localhost:8000"; // replace with your backend URL
+
+    async function login(event) {
+      event.preventDefault();  // Prevent form from submitting and reloading page
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorDiv = document.getElementById("login-error");
+      errorDiv.textContent = "";
+
+      try {
+        const response = await fetch(`${backendURL}/api/login/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          localStorage.setItem("token", data.token); // Save token in localStorage
+          window.location.href ="index.html";    // Redirect on success
+        } else {
+          const err = await response.json();
+          errorDiv.textContent = err.detail || "Login failed. Please try again.";
+        }
+      } catch (error) {
+        errorDiv.textContent = "Network error or server unavailable.";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -14,7 +14,7 @@ const scene = new THREE.Scene();
 let planet;
 let mixer;
 const loader = new GLTFLoader();
-loader.load('purple_planet.glb',
+loader.load('/purple_planet.glb',
     (gltf) => {
         planet = gltf.scene;
         scene.add(planet);
@@ -53,13 +53,13 @@ let arrPositionModel = [
         rotation: {x: 0, y: 1.5, z: 0}
     },
     {
-        id: "intro", // This will now be the left position
-        position: { x: -1, y: -1, z: -5 }, // Changed to left
+        id: "intro", //1 description section on the screen
+        position: { x: -1, y: -1, z: -5 }, // Changed to left side animation of planet
         rotation: { x: 0.5, y: -0.5, z: 0 },
     },
     {
-        id: "description", // This will now be the right position
-        position: { x: 1, y: -1, z: -5 }, // Changed to right
+        id: "description", //second 2 description on screen
+        position: { x: 1, y: -1, z: -5 }, // Changed to right side animation
         rotation: { x: 0, y: 0.5, z: 0 },
     },
     {

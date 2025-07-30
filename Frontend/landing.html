@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mimica</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .mimica {
+      font-size: 8rem;
+      font-weight: bold;
+      color: #b042eb;
+      animation: fadeInScale 2s ease-in-out forwards;
+      margin-bottom: 60px;
+      line-height: 1;
+      padding-bottom: 70px;
+    }
+
+    @keyframes fadeInScale {
+      0% {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .login-btn {
+      padding: 15px 35px;
+      background-color: transparent;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 500;
+      border: 2px solid white;
+      border-radius: 30px; /* More rounded pill shape */
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      opacity: 0;
+      animation: fadeIn 1s ease-in-out 1s forwards;
+    }
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .login-btn:hover {
+      background-color: #b042eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 195, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="mimica">MIMICA</div>
+  <a href="login.html" class="login-btn">Login</a>
+</body>
+
+</html>
