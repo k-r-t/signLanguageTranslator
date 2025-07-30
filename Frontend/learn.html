@@ -86,6 +86,21 @@ canvas#stars {
   </style>
 </head>
 <body>
+    <header>
+    <div class="content-fit">
+      <a class="logo" href="landing.html">Mimica</a>
+      <nav>
+        <ul>
+          <li><button class="nav-btn" onclick="location.href='index.html'">Home</button></li>
+          <li><button class="nav-btn" onclick="location.href='index.html#intro'">About</button></li>
+          <li><button class="nav-btn" onclick="location.href='learn.html'">Learn</button></li>
+          <li><button class="nav-btn" onclick="location.href='index.html#contact'">Team</button></li>
+          <li><button class="nav-btn" onclick="location.href='profile.html'">Profile</button></li>
+          <li><button class="nav-btn" onclick="location.href='predict.html'">Predict</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
   <canvas id="stars"></canvas>
 
   <div class="flipbook" id="flipbook">
@@ -106,7 +121,7 @@ canvas#stars {
         const div = document.createElement('div');
         div.className = 'page';
         const img = document.createElement('img');
-        img.src = `images/${letters[i]}.jpg`;
+        img.src = `assets/images/${letters[i]}.jpg`;
         img.alt = `${letters[i]} sign`;
         img.className = 'sign-image';
         div.appendChild(img);
