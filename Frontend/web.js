@@ -14,7 +14,7 @@ const scene = new THREE.Scene();
 let planet;
 let mixer;
 const loader = new GLTFLoader();
-loader.load('/purple_planet.glb',
+loader.load('purple_planet.glb',
     (gltf) => {
         planet = gltf.scene;
         scene.add(planet);
