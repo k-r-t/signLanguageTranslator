@@ -111,33 +111,16 @@
 <body>
   <header>
     <div class="content-fit">
-      <a class="logo" href="index.html">Mimica</a>
-      <nav>
-        <ul>
-          <li><button class="nav-btn" onclick="location.href='index.html'">Home</button></li>
-          <li><button class="nav-btn" onclick="location.href='index.html#intro'">About</button></li>
-          <li>
-            <button id="learnBtn" class="nav-btn" style="display:none;" onclick="location.href='learn.html'">
-              Learn
-            </button>
-          </li>
-          <li><button class="nav-btn" onclick="location.href='index.html#contact'">Team</button></li>
-          <li><button class="nav-btn" onclick="location.href='index.htmllogin.html'">Login</button></li>
-        </ul>
-      </nav>
+      <a class="logo" href="landing.html" style="color: #bfcff4; font-weight: bold; font-size: 1.5rem; text-decoration:none;">Mimica</a>
     </div>
   </header>
+  
   <div class="signup-container">
     <h2>Create Account</h2>
     <form id="signupForm">
       <div class="form-group">
         <label for="username">Username</label>
         <input type="text" id="username" placeholder="Enter username" required />
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input type="email" id="email" placeholder="Enter email" required />
       </div>
 
       <div class="form-group">
@@ -159,20 +142,55 @@
   </div>
 
   <script>
-    document.getElementById('signupForm').addEventListener('submit', function(e) {
+    document.getElementById('signupForm').addEventListener('submit', async function (e) {
       e.preventDefault();
-      
+
+      const username = document.getElementById('username').value.trim();
       const password = document.getElementById('password').value;
       const confirmPassword = document.getElementById('confirm-password').value;
-      
-      if (password !== confirmPassword) {
-        alert('Passwords do not match!');
+
+      // Basic validation
+      if (!username || !password || !confirmPassword) {
+        alert('Please fill in all fields.');
         return;
       }
-      
-      // Here you would typically send data to your server
-      alert('Account created successfully!');
-      // window.location.href = 'dashboard.html'; // Redirect after signup
+
+      // Password match check
+      if (password !== confirmPassword) {
+        alert('Passwords do not match.');
+        return;
+      }
+
+      // Password strength check
+      if (password.length < 6) {
+        alert('Password must be at least 6 characters long.');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:8000/api/register/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            username,
+            password
+          })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          alert('Registration successful!');
+          window.location.href = 'login.html';
+        } else {
+          alert(data.message || 'Registration failed. Try again.');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Something went wrong. Please try again later.');
+      }
     });
   </script>
 </body>

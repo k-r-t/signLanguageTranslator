@@ -36,7 +36,8 @@ from api.views import (
     LogoutView,
     SpeechToTextView,
     SpeechConversionListView,
-    TextMappingView
+    TextMappingView,
+    predict
 )
 
 urlpatterns = [
@@ -47,4 +48,5 @@ urlpatterns = [
     path('api/speech-to-text/', SpeechToTextView.as_view(), name='speech-to-text'),
     path('api/speech-conversions/', SpeechConversionListView.as_view(), name='speech-conversions'),
     path('api/text-mappings/', TextMappingView.as_view(), name='text-mappings'),
+    path('api/predict/', predict, name='predict'),
 ]

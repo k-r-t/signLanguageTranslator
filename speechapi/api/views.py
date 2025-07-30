@@ -1,16 +1,51 @@
 from django.shortcuts import render
-
 from rest_framework import generics, permissions, status
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
 from django.contrib.auth import authenticate, login, logout
 from .serializers import UserSerializer
-from rest_framework.parsers import MultiPartParser
+from rest_framework.parsers import MultiPartParser, FormParser
 from .models import SpeechConversion, TextMapping
 from .serializers import SpeechConversionSerializer, TextMappingSerializer
 import speech_recognition as sr
 import os
 from django.conf import settings
+from rest_framework.decorators import api_view, parser_classes
+from .utils import load_model, predict_with_model, preprocess_image
+
+
+from ultralytics import YOLO
+import torch
+import numpy as np
+from PIL import Image
+from pathlib import Path
+import os
+
+MODEL_PATH = "api/model/best.pt"
+
+model = YOLO(MODEL_PATH)
+model.eval()
+
+@api_view(['POST'])
+@parser_classes([MultiPartParser])
+def predict(request):
+    try:
+        # Get uploaded file
+        image_file = request.FILES['input']
+        
+        # Preprocess
+        image = Image.open(image_file).convert("RGB")
+        image_np = np.array(image)
+        
+        # Predict
+        with torch.no_grad():
+            results = model(image_np)
+            pred = results[0].names[results[0].probs.top1]
+            
+        return Response({'prediction': pred})
+        
+    except Exception as e:
+        return Response({'error': str(e)}, status=500)
 
 class RegisterView(generics.CreateAPIView):
     serializer_class = UserSerializer
@@ -80,3 +115,4 @@ class TextMappingView(generics.ListCreateAPIView):
     
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+

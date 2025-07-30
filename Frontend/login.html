@@ -7,15 +7,15 @@
   <link rel="stylesheet" href="style.css" />
   <style>
     body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  margin: 0;
-  cursor: url('/Frontend/assets/rocket.png'), auto;
-}
-
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      cursor: url('/Frontend/assets/rocket.png'), auto;
+      background-color: #121212;
+    }
 
     .login-container {
       background-color: transparent;
@@ -90,31 +90,28 @@
     .footer-text a:hover {
       text-decoration: underline;
     }
+
+    #login-error {
+      color: #ff6b6b;
+      margin-bottom: 1rem;
+      text-align: center;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="content-fit">
-      <a class="logo" href="index.html">Mimica</a>
-      <nav>
-        <ul>
-          <li><button class="nav-btn" onclick="location.href='index.html'">Home</button></li>
-          <li><button class="nav-btn" onclick="location.href='index.html#intro'">About</button></li>
-          <li>
-            <button id="learnBtn" class="nav-btn" style="display:none;" onclick="location.href='learn.html'">
-              Learn
-            </button>
-          </li>
-          <li><button class="nav-btn" onclick="location.href='index.html#contact'">Team</button></li>
-          <li><button class="nav-btn" onclick="location.href='index.htmllogin.html'">Login</button></li>
-        </ul>
-      </nav>
+      <a class="logo" href="landing.html" style="color: #bfcff4; font-weight: bold; font-size: 1.5rem; text-decoration:none;">Mimica</a>
     </div>
   </header>
 
   <div class="login-container">
     <h2>Login</h2>
-    <form>
+    <form onsubmit="login(event)">
+      <div id="login-error"></div>
+
       <div class="form-group">
         <label for="username">Username</label>
         <input type="text" id="username" placeholder="Enter username" required />
@@ -127,31 +124,42 @@
 
       <button type="submit" class="login-btn">Login</button>
     </form>
+
     <div class="footer-text">
       Don't have an account? <a href="signup.html">Register</a>
     </div>
   </div>
-<script src="three.min.js"></script>
-<script>
-    let scene, camera, renderer;
 
-    function init() {
-    scene = new THREE.Scene();
-    camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-    camera.position.z = 1;
-    camera.rotation.x = Math.PI / 2;
+  <script>
+    const backendURL = "http://localhost:8000"; // replace with your backend URL
 
-    renderer = new THREE.WebGLRenderer();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    document.body.appendChild(renderer.domElement);
+    async function login(event) {
+      event.preventDefault();  // Prevent form from submitting and reloading page
 
-    animate();
-}
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorDiv = document.getElementById("login-error");
+      errorDiv.textContent = "";
 
-function animate() {
-    requestAnimationFrame(animate);
-    renderer.render(scene, camera);
-}
-</script>
+      try {
+        const response = await fetch(`${backendURL}/api/login/`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          localStorage.setItem("token", data.token); // Save token in localStorage
+          window.location.href ="index.html";    // Redirect on success
+        } else {
+          const err = await response.json();
+          errorDiv.textContent = err.detail || "Login failed. Please try again.";
+        }
+      } catch (error) {
+        errorDiv.textContent = "Network error or server unavailable.";
+      }
+    }
+  </script>
 </body>
 </html>

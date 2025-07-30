@@ -4,40 +4,120 @@
   <meta charset="UTF-8" />
   <title>Sign Language Translator</title>
   <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .content-fit {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      color: #bfcff4;
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .logo:hover {
+      color: #93c5fd;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: rgba(37, 99, 235, 0.2);
+      color: #bfcff4;
+    }
+
     .landing-container {
       display: flex;
       justify-content: center;
       align-items: center;
       height: 100vh;
       flex-direction: column;
+      padding-top: 80px;
       transition: all 0.3s ease-in-out;
     }
 
     h1 {
-      font-size: 3rem;
+      font-size: 4rem;
       color: #bfcff4;
-      margin-bottom: 2rem;
+      margin-bottom: 3rem;
+      font-weight: 700;
+      text-align: center;
+      text-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     }
 
     .button-group {
       display: flex;
-      gap: 2rem;
+      gap: 4rem;
+      margin-top: 2rem;
     }
 
-    .option-btn {
-      padding: 1rem 2rem;
-      font-size: 1.2rem;
-      background-color: #2563eb;
+    .hand-container {
+      position: relative;
+      width: 300px;
+      height: auto;
+      margin: 1.5em;
+      display: inline-block;
+      transition: transform 0.3s ease;
+    }
+
+    .hand-container:hover {
+      transform: scale(1.05);
+    }
+
+    .hand-btn {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: transparent;
       color: white;
       border: none;
-      border-radius: 12px;
+      padding: 1.2rem 2rem;
+      font-size: 1.4rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      z-index: 2;
+      text-align: center;
+      line-height: 1.4;
+      transition: all 0.3s ease;
+      width: 180px;
     }
 
-    .option-btn:hover {
-      background-color: #1d4ed8;
+    .lefthand, .righthand {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.3));
     }
 
     .translator-layout {
@@ -46,10 +126,10 @@
       width: 100%;
       flex-direction: row;
       position: relative;
+      padding-top: 80px;
     }
 
-    .video-half,
-    .output-half {
+    .video-half, .output-half {
       flex: 1;
       display: flex;
       justify-content: center;
@@ -69,131 +149,120 @@
     }
 
     #output-text {
-      font-size: 2rem;
-      font-weight: bold;
+      font-size: 2.5rem;
+      font-weight: 600;
       color: #bfcff4;
       white-space: pre-wrap;
-      margin-top: 1rem;
-      min-height: 2.5rem;
+      margin-top: 1.5rem;
+      min-height: 3rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     video {
-      border-radius: 16px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
       width: 80%;
-      max-width: 600px;
+      max-width: 700px;
+      border: 2px solid #1e40af;
     }
 
-    /* Back button as arrow symbol */
     #backBtn {
       position: absolute;
-      top: 20px;
-      left: 20px;
+      top: 100px;
+      left: 40px;
       font-size: 2.5rem;
       color: #bfcff4;
       background: transparent;
       border: none;
       cursor: pointer;
-      transition: color 0.2s ease;
-      user-select: none;
-      line-height: 1;
-      padding: 0;
-      width: 40px;
-      height: 40px;
+      transition: all 0.3s ease;
+      width: 50px;
+      height: 50px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 8px;
+      border-radius: 12px;
       z-index: 10;
     }
 
-    /* Switch mode button on top right of video */
+    #backBtn:hover {
+      background-color: rgba(191, 207, 244, 0.1);
+      transform: scale(1.1);
+    }
+
     #switchModeBtn {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      background-color: #2563eb;
+      top: 100px;
+      right: 40px;
+      background-color: transparent;
       border: none;
       color: white;
-      padding: 0.5em 1em;
-      font-size: 1rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.1rem;
+      font-weight: 600;
       border-radius: 12px;
       cursor: pointer;
-      transition: background-color 0.2s ease;
-      user-select: none;
+      transition: all 0.3s ease;
       z-index: 10;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     }
 
     #switchModeBtn:hover {
-      background-color: #1d4ed8;
+      color: #b042eb;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
     }
 
-    .hand-container {
-      position: relative;
-      width: 200px;
-      /* adjust as needed */
-      height: auto;
-      margin: 1em;
-      display: inline-block;
-    }
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+      }
 
-    .hand-image {
-      width: 100%;
-      display: block;
-    }
+      .button-group {
+        flex-direction: column;
+        gap: 2rem;
+      }
 
-    .hand-btn {
-      position: absolute;
-      top: 60%;
-      /* tweak to center inside the palm */
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background-color: transparent;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 0.5em 1em;
-      font-size: 1rem;
-      cursor: pointer;
-      z-index: 2;
-    }
+      .hand-container {
+        width: 240px;
+      }
 
-    .lefthand {
-      width: 200px;
-      /* adjust as needed */
-      height: auto;
-      display: block;
-    }
+      .hand-btn {
+        font-size: 1.2rem;
+        padding: 1rem 1.5rem;
+        width: 150px;
+      }
 
-    .righthand {
-      width: 200px;
-      /* adjust as needed */
-      height: auto;
-      display: block;
+      .translator-layout {
+        flex-direction: column;
+      }
+
+      #output-text {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>
 <body>
   <header>
-        <header>
     <div class="content-fit">
-      <a class="logo" href="index.html">Mimica</a>
+      <a class="logo" href="landing.html">Mimica</a>
       <nav>
         <ul>
           <li><button class="nav-btn" onclick="location.href='index.html'">Home</button></li>
           <li><button class="nav-btn" onclick="location.href='index.html#intro'">About</button></li>
-          <li>
-            <button id="learnBtn" class="nav-btn" style="display:none;" onclick="location.href='learn.html'">
-              Learn
-            </button>
-          </li>
+          <li><button class="nav-btn" onclick="location.href='learn.html'">Learn</button></li>
           <li><button class="nav-btn" onclick="location.href='index.html#contact'">Team</button></li>
-          <li><button class="nav-btn" onclick="location.href='login.html'">Login</button></li>
+          <li><button class="nav-btn" onclick="location.href='profile.html'">Profile</button></li>
+          <li><button class="nav-btn" onclick="location.href='predict.html'">Predict</button></li>
         </ul>
       </nav>
     </div>
   </header>
-  <div class="landing-container" id="landing">
+
+   <div class="landing-container" id="landing">
+    <h1>What would you like to do?</h1>
     <div class="button-group">
       <div class="hand-container">
         <img src="/Frontend/assets/leftHand.png" alt="Hand" class="lefthand" />
@@ -283,7 +352,7 @@
   function updateSwitchBtn() {
     const switchBtn = document.getElementById("switchModeBtn");
     if (currentMode === "spell") {
-      switchBtn.textContent = "Switch to Sign";
+      switchBtn.textContent = "Switch to Word";
       switchBtn.style.display = "inline-block";
     } else if (currentMode === "sign") {
       switchBtn.textContent = "Switch to Spell";
