@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views  # Import views from the current app
-from .views import predict
+from .views import predict, run_nsl
 
 
 urlpatterns = [
@@ -11,4 +11,6 @@ urlpatterns = [
     path('speech-conversions/', views.SpeechConversionListView.as_view(), name='speech-conversions'),
     path('text-mappings/', views.TextMappingView.as_view(), name='text-mappings'),
     path('predict/', predict, name='predict'),
+    path('run_nsl/', run_nsl, name='run_nsl'),
+
 ]

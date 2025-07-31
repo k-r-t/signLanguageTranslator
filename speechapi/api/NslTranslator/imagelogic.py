@@ -1,4 +1,3 @@
-# imagelogic.py
 from collections import deque
 import cv2
 import os
@@ -17,15 +16,7 @@ except nltk.downloader.DownloadError:
 
 class SignImageLogic:
     def __init__(self, dataset_image_root_folder, sign_display_duration=0.6):
-        """
-        Initializes the SignImageLogic to load images from a dataset structure.
-
-        Args:
-            dataset_image_root_folder (str): The path to the directory containing
-                                            subfolders for each letter (e.g., '0', '1', '2'...).
-                                            This should point to "Plain Background" or "Random Background".
-            sign_display_duration (float): How long each sign image is displayed (in seconds).
-        """
+       
         self.dataset_image_root_folder = dataset_image_root_folder
         self.sign_display_duration = sign_display_duration
         self.sign_images = {}  # Dictionary to store loaded sign images

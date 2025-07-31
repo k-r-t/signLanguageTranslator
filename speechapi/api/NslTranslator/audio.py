@@ -12,15 +12,7 @@ CHANNELS = 1
 RATE = 44100
 
 def record_audio_async(output_filename="output.wav", record_seconds=4, callback=None):
-    """
-    Records audio asynchronously in a separate thread and calls a callback when done.
-
-    Args:
-        output_filename (str): The full path and name of the WAV file to save.
-        record_seconds (int): The duration in seconds to record.
-        callback (callable): A function to call once recording is complete.
-                              It will be called with (output_filename, error_message).
-    """
+    
     def _record():
         p = pyaudio.PyAudio()
         error_message = None

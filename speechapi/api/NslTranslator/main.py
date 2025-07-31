@@ -17,7 +17,7 @@ class NPLSignTranslatorWebcam:
         self.recognized_text = "Press 'R' to record speech"
         self.audio_filename = os.path.join("recorded_audio", "recorded_speech.wav")
 
-        self.DATASET_ROOT_PATH = r"C:\Users\Acer Vivobook\Downloads\archive\NSL\Plain Background"
+        self.DATASET_ROOT_PATH = r"./api/NslTranslator/ASL"
         print(f"Configuring sign images path to: {self.DATASET_ROOT_PATH}")
 
         # Verify path exists and is not empty

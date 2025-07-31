@@ -19,7 +19,9 @@ import torch
 import numpy as np
 from PIL import Image
 from pathlib import Path
-import os
+import subprocess
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
 MODEL_PATH = "api/model/best.pt"
 
@@ -44,6 +46,14 @@ def predict(request):
             
         return Response({'prediction': pred})
         
+    except Exception as e:
+        return Response({'error': str(e)}, status=500)
+    
+@api_view(['POST'])
+def run_nsl(request):
+    try:
+        subprocess.Popen(['python', './api/NslTranslator/main.py']) 
+        return Response({'status': 'NSL started successfully'})
     except Exception as e:
         return Response({'error': str(e)}, status=500)
 
